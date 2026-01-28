@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lebonplan — Connexion (Cyber Pirate)</title>
+
+  <style>
+    :root{
+      --txt: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.65);
+      --brand:#ff6a00;
+      --brand2:#00d4ff;
+      --toxic:#7CFF00;
+      --stroke: rgba(255,255,255,.14);
+      --shadow: 0 18px 45px rgba(0,0,0,.55);
+      --r: 18px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--txt);
+      background:
+        radial-gradient(900px 600px at 15% 10%, rgba(255,106,0,.25), transparent 55%),
+        radial-gradient(900px 600px at 85% 20%, rgba(0,212,255,.20), transparent 55%),
+        linear-gradient(180deg, #050512, #0a0b1d 55%, #050512);
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,.03),
+        rgba(255,255,255,.03) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      opacity:.35;
+      pointer-events:none;
+    }
+
+    .container{ max-width: 980px; margin:0 auto; padding:18px; }
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(10,10,25,.55);
+      border-bottom:1px solid var(--stroke);
+    }
+    .topbar{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:10px 0; }
+    .logo{ display:flex; align-items:center; gap:12px; }
+    .logo img{ height:44px; filter: drop-shadow(0 6px 18px rgba(255,106,0,.35)); }
+    .tag{ font-weight:800; letter-spacing:.14em; text-transform:uppercase; font-size:12px; color:var(--muted); }
+
+    nav ul{ list-style:none; margin:0; padding:0; display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+    nav a{
+      padding:10px 12px;
+      border-radius:999px;
+      color:var(--txt);
+      text-decoration:none;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      display:inline-block;
+    }
+    nav a:hover{ transform: translateY(-1px); border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.08); }
+    nav a[aria-current="page"]{
+      background: linear-gradient(90deg, rgba(255,106,0,.22), rgba(0,212,255,.18));
+      border-color: rgba(255,255,255,.22);
+    }
+
+    .btnTop{
+      border:0;
+      cursor:pointer;
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:900;
+      color:#061018;
+      background: linear-gradient(90deg, var(--brand), #ffd000, var(--brand2));
+      box-shadow: 0 10px 30px rgba(255,106,0,.18);
+      transition: transform .12s ease, filter .12s ease;
+      white-space:nowrap;
+    }
+    .btnTop:hover{ transform: translateY(-1px) scale(1.01); filter: brightness(1.03); }
+
+    /* Card / terminal */
+    .card{
+      margin-top:22px;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .terminalBar{
+      padding:14px 16px;
+      background: rgba(0,0,0,.26);
+      border-bottom:1px solid rgba(255,255,255,.10);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      color: rgba(255,255,255,.85);
+      font-size:13px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .dots{ display:flex; gap:6px; }
+    .dot{ width:9px; height:9px; border-radius:50%; display:inline-block; }
+    .dot.r{ background:#ff5f56; } .dot.y{ background:#ffbd2e; } .dot.g{ background:#27c93f; }
+
+    .terminalCmd{
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+      flex: 1;
+      margin-left:10px;
+    }
+    .statusPill{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      white-space:nowrap;
+    }
+
+    .content{ padding:18px; }
+
+    h1{
+      margin:0 0 6px;
+      font-size:34px;
+      letter-spacing:-.02em;
+      text-align:center;
+    }
+    h2{
+      margin:0 0 18px;
+      font-size:15px;
+      color:var(--muted);
+      font-weight:600;
+      text-align:center;
+    }
+
+    .glitch{
+      position:relative;
+      display:inline-block;
+    }
+    .glitch::before,
+    .glitch::after{
+      content: attr(data-text);
+      position:absolute;
+      left:0; top:0;
+      width:100%;
+      opacity:.8;
+    }
+    .glitch::before{ color: var(--brand2); transform: translate(2px,0); animation: glitch 2.4s infinite linear; }
+    .glitch::after{ color: var(--brand); transform: translate(-2px,0); animation: glitch 2.0s infinite linear; }
+    @keyframes glitch{
+      0%{ clip-path: inset(0 0 85% 0); }
+      25%{ clip-path: inset(40% 0 30% 0); }
+      50%{ clip-path: inset(10% 0 70% 0); }
+      75%{ clip-path: inset(60% 0 20% 0); }
+      100%{ clip-path: inset(0 0 85% 0); }
+    }
+
+    /* Form */
+    form{ display:grid; gap:14px; max-width: 560px; margin: 0 auto; }
+    .field{ display:grid; gap:6px; }
+    label{ font-weight:800; }
+
+    input{
+      font: inherit;
+      padding:11px 12px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--txt);
+      outline:none;
+    }
+    input::placeholder{ color: rgba(255,255,255,.35); }
+    input:focus, button:focus, a:focus{
+      outline: 3px solid rgba(0,212,255,.22);
+      outline-offset: 2px;
+    }
+
+    .help{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+    }
+
+    .error{
+      display:none;
+      padding:10px 12px;
+      border-radius: 12px;
+      border:1px solid rgba(255,95,86,.35);
+      background: rgba(255,95,86,.10);
+      color: rgba(255,255,255,.92);
+      font-size: 13px;
+      max-width: 560px;
+      margin: 0 auto 14px;
+    }
+
+    .actions{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:4px; }
+    .btn{
+      border:0; cursor:pointer;
+      padding:11px 14px;
+      border-radius: 999px;
+      font-weight:900;
+      letter-spacing:.04em;
+      color:#061018;
+      background: linear-gradient(90deg, var(--brand), #ffd000, var(--brand2));
+      box-shadow: 0 10px 30px rgba(255,106,0,.18);
+      transition: transform .12s ease, filter .12s ease;
+      min-width: 160px;
+      position:relative;
+      overflow:hidden;
+    }
+    .btn:hover{ transform: translateY(-1px); filter: brightness(1.03); }
+    .ghost{
+      background: rgba(255,255,255,.06);
+      color: var(--txt);
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:none;
+    }
+
+    .loading{ pointer-events:none; opacity:.9; filter: grayscale(.25); }
+    .spinner{
+      display:inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(6,16,24,.35);
+      border-top-color: rgba(6,16,24,.95);
+      vertical-align: -2px;
+      margin-right: 8px;
+      animation: spin .7s linear infinite;
+    }
+    @keyframes spin{ to{ transform: rotate(360deg); } }
+
+    /* Log + toast */
+    .log{
+      margin-top:16px;
+      padding:12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.22);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      font-size: 12.5px;
+      color: rgba(255,255,255,.85);
+      max-height: 190px;
+      overflow:auto;
+    }
+    .log .muted{ color: rgba(255,255,255,.55); }
+    .log .ok{ color: rgba(124,255,0,.85); }
+    .log .warn{ color: rgba(255,189,46,.95); }
+    .log .bad{ color: rgba(255,95,86,.95); }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:18px;
+      transform: translateX(-50%);
+      padding:12px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.58);
+      box-shadow: var(--shadow);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .18s ease, transform .18s ease;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      color: var(--txt);
+      max-width: calc(100vw - 24px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.on{
+      opacity:1;
+      transform: translateX(-50%) translateY(-8px);
+    }
+
+    footer{ padding:26px 0 40px; color: var(--muted); text-align:center; }
+
+    @media (max-width: 900px){
+      .topbar{ flex-wrap:wrap; }
+      nav ul{ justify-content:flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="logo">
+          <img src="images/logo-lbp-header.png" alt="Logo Lebonplan">
+          <div class="tag">cyber <b>pirate</b></div>
+        </div>
+
+        <nav aria-label="Navigation principale">
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="a-propos.html">A propos</a></li>
+            <li><a href="inscription.html">Inscription</a></li>
+            <li><a href="connexion.html" aria-current="page">Connexion</a></li>
+            <li><a href="avis.html">Avis</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="btnTop" id="boost" type="button" aria-label="Activer le boost visuel">BOOST</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="title">
+      <div class="terminalBar">
+        <span class="dots" aria-hidden="true">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        </span>
+        <div class="terminalCmd">root@lebonplan:~$ auth --login --secure</div>
+        <div class="statusPill" id="status">IDLE</div>
+      </div>
+
+      <div class="content">
+        <h1 id="title"><span class="glitch" data-text="Bonjour !">Bonjour !</span></h1>
+        <h2>Formulaire de connexion</h2>
+
+        <div class="error" id="errorBox" role="alert"></div>
+
+        <form id="loginForm" method="post" novalidate>
+          <div class="field">
+            <label for="email">Courriel</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              placeholder="ex: rapha05th@gmail.com"
+              required
+              aria-describedby="helpEmail"
+            >
+            <p class="help" id="helpEmail">Email obligatoire • contrôle de format côté client.</p>
+          </div>
+
+          <div class="field">
+            <label for="mdp">Mot de passe</label>
+            <input
+              type="password"
+              id="mdp"
+              name="mdp"
+              autocomplete="current-password"
+              placeholder="••••••••"
+              required
+              minlength="8"
+              aria-describedby="helpMdp"
+            >
+            <p class="help" id="helpMdp">Minimum 8 caractères (démo) • chiffrage fake affiché dans les logs.</p>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn" id="btnLogin">Connexion</button>
+            <button type="reset" class="btn ghost" id="btnClear">Effacer</button>
+          </div>
+
+          <div class="log" id="log" aria-live="polite" aria-label="Journal système">
+            <div class="muted">[boot] auth module loaded • channel=13 • encryption=fake</div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    © 2024 — Lebonplan • Auth cyber pirate (fake) 🏴‍☠️🔐
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">…</div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    const toast = $("toast");
+    const log = $("log");
+    const statusPill = $("status");
+    const errorBox = $("errorBox");
+    const form = $("loginForm");
+    const btnLogin = $("btnLogin");
+    const btnClear = $("btnClear");
+    const boost = $("boost");
+
+    function showToast(text){
+      toast.textContent = text;
+      toast.classList.add("on");
+      setTimeout(() => toast.classList.remove("on"), 1400);
+    }
+
+    function addLog(line, cls){
+      const d = document.createElement("div");
+      d.textContent = line;
+      if (cls) d.className = cls;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function setStatus(s){ statusPill.textContent = s; }
+
+    function beep(){
+      try{
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = "square";
+        o.frequency.value = 880;
+        g.gain.value = 0.04;
+        o.connect(g); g.connect(ctx.destination);
+        o.start();
+        setTimeout(() => { o.stop(); ctx.close(); }, 90);
+      }catch(e){}
+    }
+
+    function randHex(n){
+      const chars = "0123456789abcdef";
+      let s = "";
+      for (let i=0;i<n;i++) s += chars[Math.floor(Math.random()*chars.length)];
+      return s;
+    }
+
+    function fakeHash(input){
+      let h = 0;
+      for (let i=0;i<input.length;i++){
+        h = (h * 31 + input.charCodeAt(i)) >>> 0;
+      }
+      return ("00000000" + h.toString(16)).slice(-8);
+    }
+
+    function showError(msg){
+      errorBox.style.display = "block";
+      errorBox.textContent = msg;
+      showToast("Erreur: " + msg);
+      addLog("[err] " + msg, "bad");
+      beep();
+    }
+
+    function clearError(){
+      errorBox.style.display = "none";
+      errorBox.textContent = "";
+    }
+
+    btnClear.addEventListener("click", () => {
+      clearError();
+      addLog("[ui] form reset", "muted");
+      showToast("Champs effacés 🧼");
+    });
+
+    boost.addEventListener("click", () => {
+      document.documentElement.style.setProperty("--brand2", "var(--toxic)");
+      addLog("[boost] toxic mode ON", "warn");
+      showToast("BOOST: toxic green ⚡");
+      beep();
+      setTimeout(() => {
+        document.documentElement.style.setProperty("--brand2", "#00d4ff");
+        addLog("[boost] back to cyan", "muted");
+      }, 1400);
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearError();
+
+      const email = $("email").value.trim();
+      const mdp = $("mdp").value;
+
+      if (!email) return showError("Le courriel est obligatoire.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError("Le courriel n’a pas l’air valide.");
+      if (!mdp || mdp.length < 8) return showError("Le mot de passe doit faire au moins 8 caractères.");
+
+      setStatus("AUTH...");
+      btnLogin.classList.add("loading");
+      btnLogin.innerHTML = '<span class="spinner" aria-hidden="true"></span>Connexion...';
+      beep();
+
+      const key = "K-" + randHex(8);
+      const nonce = "N-" + randHex(6);
+      const sig = fakeHash(email + "|" + mdp + "|" + key + "|" + nonce);
+      const session = "S-" + randHex(10).toUpperCase();
+
+      addLog(`[sec] key rotation -> ${key}`, "muted");
+      addLog(`[sec] nonce -> ${nonce}`, "muted");
+      addLog(`[sec] hash(pass) -> ${fakeHash(mdp + key)}`, "muted");
+      addLog(`[tx] auth packet signed -> ${sig}`, "ok");
+
+      await new Promise(r => setTimeout(r, 900));
+
+      addLog(`[rx] AUTH_OK • session=${session}`, "ok");
+      showToast(`Connexion OK ✅ session ${session}`);
+      setStatus("OK");
+
+      // Simule une redirection après succès (tu peux enlever si tu veux)
+      setTimeout(() => {
+        setStatus("IDLE");
+        // window.location.href = "index.html";
+      }, 1200);
+
+      btnLogin.classList.remove("loading");
+      btnLogin.textContent = "Connexion";
+    });
+  </script>
+</body>
+</html>

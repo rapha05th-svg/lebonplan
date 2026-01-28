@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lebonplan — Mode Pirate</title>
+
+    <style>
+      :root{
+        --bg:#070812;
+        --txt: rgba(255,255,255,.92);
+        --muted: rgba(255,255,255,.68);
+        --brand:#ff6a00;
+        --brand2:#00d4ff;
+        --panel: rgba(255,255,255,.06);
+        --stroke: rgba(255,255,255,.14);
+        --shadow: 0 18px 45px rgba(0,0,0,.55);
+        --r: 18px;
+      }
+
+      *{ box-sizing:border-box; }
+      html, body{ height:100%; }
+      body{
+        margin:0;
+        font-family: Arial, Helvetica, sans-serif;
+        color:var(--txt);
+        background:
+          radial-gradient(900px 600px at 15% 10%, rgba(255,106,0,.22), transparent 55%),
+          radial-gradient(900px 600px at 85% 20%, rgba(0,212,255,.18), transparent 55%),
+          radial-gradient(1200px 800px at 40% 90%, rgba(140,0,255,.12), transparent 60%),
+          linear-gradient(180deg, #050512, #0a0b1d 55%, #050512);
+        overflow-x:hidden;
+      }
+
+      /* Scanlines + noise */
+      body::before{
+        content:"";
+        position:fixed; inset:0;
+        background:
+          repeating-linear-gradient(
+            to bottom,
+            rgba(255,255,255,.03),
+            rgba(255,255,255,.03) 1px,
+            transparent 1px,
+            transparent 3px
+          );
+        mix-blend-mode: overlay;
+        opacity:.35;
+        pointer-events:none;
+      }
+
+      body::after{
+        content:"";
+        position:fixed; inset:0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E");
+        opacity:.18;
+        pointer-events:none;
+      }
+
+      .container{
+        max-width:1100px;
+        margin:0 auto;
+        padding:18px;
+      }
+
+      /* Header */
+      header{
+        position:sticky;
+        top:0;
+        z-index:50;
+        backdrop-filter: blur(10px);
+        background: rgba(10,10,25,.55);
+        border-bottom:1px solid var(--stroke);
+      }
+
+      .topbar{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:14px;
+        padding:10px 0;
+      }
+
+      .logo{
+        display:flex;
+        align-items:center;
+        gap:12px;
+        min-width: 220px;
+      }
+
+      .logo img{
+        height:44px;
+        width:auto;
+        filter: drop-shadow(0 6px 18px rgba(255,106,0,.35));
+      }
+
+      .tag{
+        font-weight:700;
+        letter-spacing:.14em;
+        text-transform:uppercase;
+        font-size:12px;
+        color: var(--muted);
+      }
+
+      nav ul{
+        list-style:none;
+        margin:0;
+        padding:0;
+        display:flex;
+        gap:10px;
+        flex-wrap:wrap;
+        justify-content:flex-end;
+      }
+
+      nav a{
+        display:inline-block;
+        padding:10px 12px;
+        border-radius:999px;
+        color:var(--txt);
+        text-decoration:none;
+        border:1px solid rgba(255,255,255,.10);
+        background: rgba(255,255,255,.04);
+        transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      }
+
+      nav a:hover{
+        transform: translateY(-1px);
+        border-color: rgba(255,255,255,.22);
+        background: rgba(255,255,255,.07);
+      }
+
+      .btn{
+        border:0;
+        cursor:pointer;
+        padding:10px 14px;
+        border-radius:999px;
+        font-weight:800;
+        color:#061018;
+        background: linear-gradient(90deg, var(--brand), #ffd000, var(--brand2));
+        box-shadow: 0 10px 30px rgba(255,106,0,.18);
+        transition: transform .12s ease;
+      }
+      .btn:hover{ transform: translateY(-1px) scale(1.01); }
+
+      /* Hero */
+      .hero{
+        padding:42px 0 18px;
+        display:grid;
+        grid-template-columns: 1.2fr .8fr;
+        gap:18px;
+        align-items:start;
+      }
+
+      .card{
+        background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+        border:1px solid rgba(255,255,255,.12);
+        border-radius: var(--r);
+        box-shadow: var(--shadow);
+      }
+
+      .heroMain{
+        padding:22px;
+        position:relative;
+        overflow:hidden;
+      }
+
+      .heroMain::before{
+        content:"";
+        position:absolute;
+        width:520px; height:520px;
+        border-radius:50%;
+        background: radial-gradient(circle, rgba(0,212,255,.20), transparent 60%);
+        top:-260px; right:-220px;
+        filter: blur(2px);
+      }
+
+      .kicker{
+        display:inline-flex;
+        align-items:center;
+        gap:10px;
+        padding:7px 10px;
+        border-radius:999px;
+        border:1px solid rgba(255,255,255,.12);
+        background: rgba(0,0,0,.18);
+        color: var(--muted);
+        font-size:13px;
+      }
+
+      .kicker b{
+        color: var(--txt);
+        letter-spacing:.08em;
+      }
+
+      h1{
+        margin:14px 0 10px;
+        font-size:42px;
+        line-height:1.05;
+        letter-spacing:-.02em;
+      }
+
+      .glitch{
+        position:relative;
+        display:inline-block;
+      }
+      .glitch::before,
+      .glitch::after{
+        content: attr(data-text);
+        position:absolute;
+        left:0;
+        top:0;
+        width:100%;
+        overflow:hidden;
+        clip-path: inset(0 0 0 0);
+        opacity:.8;
+      }
+      .glitch::before{
+        transform: translate(2px,0);
+        color: var(--brand2);
+        animation: glitch 2.6s infinite linear;
+        mix-blend-mode: screen;
+      }
+      .glitch::after{
+        transform: translate(-2px,0);
+        color: var(--brand);
+        animation: glitch 2.1s infinite linear;
+        mix-blend-mode: screen;
+      }
+
+      @keyframes glitch{
+        0% { clip-path: inset(0 0 85% 0); }
+        10% { clip-path: inset(20% 0 55% 0); }
+        20% { clip-path: inset(70% 0 20% 0); }
+        30% { clip-path: inset(10% 0 75% 0); }
+        40% { clip-path: inset(55% 0 35% 0); }
+        50% { clip-path: inset(0 0 85% 0); }
+        60% { clip-path: inset(35% 0 45% 0); }
+        70% { clip-path: inset(75% 0 15% 0); }
+        80% { clip-path: inset(12% 0 70% 0); }
+        90% { clip-path: inset(60% 0 30% 0); }
+        100% { clip-path: inset(0 0 85% 0); }
+      }
+
+      .lead{
+        margin:0;
+        color: var(--muted);
+        font-size:16px;
+        max-width: 55ch;
+      }
+
+      .ctaRow{
+        display:flex;
+        gap:10px;
+        flex-wrap:wrap;
+        margin-top:16px;
+      }
+
+      .ghost{
+        background: rgba(255,255,255,.06);
+        color: var(--txt);
+        border:1px solid rgba(255,255,255,.12);
+        box-shadow:none;
+      }
+
+      /* Right panel */
+      .heroSide{
+        padding:18px;
+      }
+
+      .statGrid{
+        display:grid;
+        gap:10px;
+      }
+
+      .stat{
+        padding:14px;
+        border-radius:14px;
+        border:1px solid rgba(255,255,255,.12);
+        background: rgba(0,0,0,.18);
+      }
+
+      .stat .n{
+        font-size:22px;
+        font-weight:900;
+        letter-spacing:-.02em;
+      }
+      .stat .t{ color: var(--muted); font-size:13px; }
+
+      /* Main sections */
+      .sections{
+        margin-top:18px;
+        display:grid;
+        grid-template-columns: 1fr 1fr;
+        gap:18px;
+      }
+
+      .panel{
+        padding:18px;
+      }
+
+      .panel h2{
+        margin:0 0 10px;
+        font-size:18px;
+        letter-spacing:.02em;
+      }
+
+      .chips{
+        display:flex;
+        flex-wrap:wrap;
+        gap:10px;
+      }
+
+      .chip{
+        padding:10px 12px;
+        border-radius:999px;
+        border:1px solid rgba(255,255,255,.12);
+        background: rgba(255,255,255,.05);
+        color: var(--txt);
+      }
+
+      table{
+        width:100%;
+        border-collapse:collapse;
+        overflow:hidden;
+        border-radius:14px;
+        border:1px solid rgba(255,255,255,.12);
+        background: rgba(0,0,0,.18);
+      }
+
+      th, td{
+        padding:12px;
+        border-bottom:1px solid rgba(255,255,255,.10);
+        text-align:left;
+      }
+
+      th{
+        color: rgba(255,255,255,.85);
+        background: rgba(255,255,255,.06);
+      }
+
+      tr:hover td{
+        background: rgba(255,255,255,.04);
+      }
+
+      /* Footer */
+      footer{
+        padding:26px 0 40px;
+        color: var(--muted);
+        text-align:center;
+      }
+
+      /* Floating skull (lol) */
+      .skull{
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        border:1px solid rgba(255,255,255,.14);
+        background: rgba(0,0,0,.35);
+        box-shadow: var(--shadow);
+        display:grid;
+        place-items:center;
+        cursor:pointer;
+        user-select:none;
+        transform: translateZ(0);
+        animation: floaty 3.2s ease-in-out infinite;
+      }
+
+      @keyframes floaty{
+        0%,100%{ transform: translateY(0); }
+        50%{ transform: translateY(-6px); }
+      }
+
+      .toast{
+        position: fixed;
+        left: 50%;
+        bottom: 18px;
+        transform: translateX(-50%);
+        padding: 12px 14px;
+        border-radius: 999px;
+        border:1px solid rgba(255,255,255,.14);
+        background: rgba(0,0,0,.55);
+        box-shadow: var(--shadow);
+        opacity:0;
+        pointer-events:none;
+        transition: opacity .18s ease, transform .18s ease;
+        color: var(--txt);
+      }
+      .toast.on{
+        opacity:1;
+        transform: translateX(-50%) translateY(-8px);
+      }
+
+      @media (max-width: 900px){
+        .hero{ grid-template-columns: 1fr; }
+        h1{ font-size: 38px; }
+        .sections{ grid-template-columns: 1fr; }
+        .logo{ min-width: unset; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="container">
+        <div class="topbar">
+          <div class="logo">
+            <img src="images/logo-lbp-header.png" alt="Logo Lebonplan">
+            <div>
+              <div class="tag">mode <b>pirate</b></div>
+            </div>
+          </div>
+
+          <nav aria-label="Navigation principale">
+            <ul>
+              <li><a href="index.html">Accueil</a></li>
+              <li><a href="a-propos.html">A propos</a></li>
+              <li><a href="inscription.html">Inscription</a></li>
+              <li><a href="connexion.html">Connexion</a></li>
+              <li><a href="avis.html">Avis</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </nav>
+
+          <button class="btn" type="button" id="btnBoost">BOOST</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+          <div class="hero-media">
+    <img
+      src="images/werenoi2-removebg-preview.png"
+      alt="Figure cyber pirate"
+    >
+  </div>
+        <div class="card heroMain">
+          <div class="kicker">⚡ Plateforme d’annonces <b>ultra-rapide</b> / style “dark neon”</div>
+
+          <h1>
+            <span class="glitch" data-text="Lebonplan">Lebonplan</span><br>
+            annonces, deals, et vibes.
+          </h1>
+
+          <p class="lead">
+            Ici c’est pas le site en noir et blanc. C’est la vitrine qui claque.
+            Clique, navigue, et fais tourner les annonces comme un chef.
+          </p>
+
+          <div class="ctaRow">
+            <a class="btn" href="inscription.html">Créer un compte</a>
+            <a class="btn ghost" href="connexion.html">Se connecter</a>
+            <a class="btn ghost" href="avis.html">Laisser un avis</a>
+          </div>
+        </div>
+
+        <aside class="card heroSide">
+          <div class="statGrid">
+            <div class="stat">
+              <div class="n" id="s1">1 204</div>
+              <div class="t">annonces actives (fake)</div>
+            </div>
+            <div class="stat">
+              <div class="n" id="s2">98%</div>
+              <div class="t">satisfaction (fake)</div>
+            </div>
+            <div class="stat">
+              <div class="n" id="s3">24/7</div>
+              <div class="t">dispo (fake)</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="sections">
+        <section class="card panel">
+          <h2>Catégories</h2>
+          <div class="chips">
+            <span class="chip">Immobilier</span>
+            <span class="chip">Véhicules</span>
+            <span class="chip">Vêtements</span>
+            <span class="chip">Multimédia</span>
+            <span class="chip">Maison</span>
+            <span class="chip">Loisirs</span>
+            <span class="chip">Services</span>
+          </div>
+        </section>
+
+        <section class="card panel">
+          <h2>Derniers articles ajoutés</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Intitulé</th>
+                <th>Localisation</th>
+                <th>Vendeur</th>
+                <th>Prix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>iPhone 13 (comme neuf)</td>
+                <td>Nice</td>
+                <td>Jamal</td>
+                <td>450 €</td>
+              </tr>
+              <tr>
+                <td>Scooter 50cc</td>
+                <td>Cagnes-sur-Mer</td>
+                <td>Tonton Chef</td>
+                <td>780 €</td>
+              </tr>
+              <tr>
+                <td>Canapé 3 places</td>
+                <td>Antibes</td>
+                <td>Barbac</td>
+                <td>120 €</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+    </main>
+
+    <footer class="container">
+      © 2024 — Tous droits réservés • “Mode Pirate” activé 🏴‍☠️
+    </footer>
+
+    <div class="skull" id="skull" title="Clique-moi">🏴‍☠️</div>
+    <div class="toast" id="toast">Mode pirate : ON</div>
+
+    <script>
+      const toast = document.getElementById("toast");
+      const skull = document.getElementById("skull");
+      const btnBoost = document.getElementById("btnBoost");
+
+      function ping(msg){
+        toast.textContent = msg;
+        toast.classList.add("on");
+        setTimeout(()=> toast.classList.remove("on"), 1200);
+      }
+
+      skull.addEventListener("click", ()=> {
+        ping("🏴‍☠️ Jamal a hack le style.");
+      });
+
+      btnBoost.addEventListener("click", ()=> {
+        document.documentElement.style.setProperty("--brand2", "#7CFF00");
+        ping("BOOST activé : vert toxic ⚡");
+        setTimeout(()=> {
+          document.documentElement.style.setProperty("--brand2", "#00d4ff");
+        }, 1400);
+      });
+
+      // petits compteurs fake pour le kiff
+      function animateNumber(id, target, suffix=""){
+        const el = document.getElementById(id);
+        const start = 0;
+        const dur = 700;
+        const t0 = performance.now();
+        function step(t){
+          const p = Math.min((t - t0) / dur, 1);
+          const val = Math.floor(start + (target - start) * p);
+          el.textContent = val.toLocaleString("fr-FR") + suffix;
+          if(p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      animateNumber("s1", 1204);
+    </script>
+  </body>
+</html>

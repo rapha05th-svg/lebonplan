@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lebonplan — Inscription</title>
+
+    <style>
+      :root{
+        --bg:#070812;
+        --txt: rgba(255,255,255,.92);
+        --muted: rgba(255,255,255,.70);
+        --brand:#ff6a00;
+        --brand2:#00d4ff;
+        --stroke: rgba(255,255,255,.14);
+        --shadow: 0 18px 45px rgba(0,0,0,.55);
+        --r: 18px;
+      }
+      *{ box-sizing:border-box; }
+      body{
+        margin:0;
+        font-family: Arial, Helvetica, sans-serif;
+        color:var(--txt);
+        background:
+          radial-gradient(900px 600px at 15% 10%, rgba(255,106,0,.22), transparent 55%),
+          radial-gradient(900px 600px at 85% 20%, rgba(0,212,255,.18), transparent 55%),
+          linear-gradient(180deg, #050512, #0a0b1d 55%, #050512);
+        overflow-x:hidden;
+      }
+      body::before{
+        content:"";
+        position:fixed; inset:0;
+        background: repeating-linear-gradient(to bottom, rgba(255,255,255,.03), rgba(255,255,255,.03) 1px, transparent 1px, transparent 3px);
+        opacity:.35;
+        pointer-events:none;
+      }
+      .container{ max-width: 980px; margin:0 auto; padding:18px; }
+
+      header{
+        position:sticky; top:0; z-index:50;
+        backdrop-filter: blur(10px);
+        background: rgba(10,10,25,.55);
+        border-bottom:1px solid var(--stroke);
+      }
+      .topbar{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:10px 0; }
+      .logo{ display:flex; align-items:center; gap:12px; }
+      .logo img{ height:44px; width:auto; filter: drop-shadow(0 6px 18px rgba(255,106,0,.35)); }
+      .tag{ font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:12px; color:var(--muted); }
+      nav ul{ list-style:none; margin:0; padding:0; display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+      nav a{
+        display:inline-block; padding:10px 12px; border-radius:999px;
+        color:var(--txt); text-decoration:none;
+        border:1px solid rgba(255,255,255,.10);
+        background: rgba(255,255,255,.04);
+        transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      }
+      nav a:hover{ transform: translateY(-1px); border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.07); }
+      nav a[aria-current="page"]{
+        background: linear-gradient(90deg, rgba(255,106,0,.20), rgba(0,212,255,.18));
+        border-color: rgba(255,255,255,.22);
+      }
+
+      .card{
+        background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+        border:1px solid rgba(255,255,255,.12);
+        border-radius: var(--r);
+        box-shadow: var(--shadow);
+        overflow:hidden;
+        margin-top:18px;
+      }
+
+      .head{
+        padding:18px;
+        position:relative;
+        overflow:hidden;
+      }
+      .head::before{
+        content:"";
+        position:absolute;
+        width:520px; height:520px;
+        border-radius:50%;
+        background: radial-gradient(circle, rgba(0,212,255,.20), transparent 60%);
+        top:-260px; right:-220px;
+      }
+
+      .kicker{
+        display:inline-flex; align-items:center; gap:10px;
+        padding:7px 10px; border-radius:999px;
+        border:1px solid rgba(255,255,255,.12);
+        background: rgba(0,0,0,.18);
+        color: var(--muted); font-size:13px;
+      }
+
+      h1{ margin:12px 0 4px; font-size:34px; letter-spacing:-.02em; }
+      h2{ margin:0; font-size:15px; color: var(--muted); font-weight:600; }
+
+      .content{ padding:18px; }
+
+      form{ display:grid; gap:14px; }
+
+      fieldset{
+        border:1px solid rgba(255,255,255,.12);
+        border-radius: 16px;
+        background: rgba(0,0,0,.18);
+        padding:14px;
+      }
+      legend{ padding:0 10px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; font-size:12px; color: rgba(255,255,255,.85); }
+
+      .row{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+      .field{ display:grid; gap:6px; }
+      label{ font-weight:700; color: rgba(255,255,255,.88); }
+
+      input, select{
+        font: inherit;
+        padding:11px 12px;
+        border-radius: 12px;
+        border:1px solid rgba(255,255,255,.14);
+        background: rgba(255,255,255,.06);
+        color: var(--txt);
+        outline:none;
+      }
+      input::placeholder{ color: rgba(255,255,255,.45); }
+      input:focus, select:focus{
+        border-color: rgba(0,212,255,.55);
+        box-shadow: 0 0 0 3px rgba(0,212,255,.16);
+      }
+
+      .help{ margin:0; color: var(--muted); font-size:13px; }
+
+      .actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:4px; }
+      .btn{
+        border:0; cursor:pointer;
+        padding:11px 14px;
+        border-radius: 999px;
+        font-weight:900;
+        letter-spacing:.04em;
+        color:#061018;
+        background: linear-gradient(90deg, var(--brand), #ffd000, var(--brand2));
+        box-shadow: 0 10px 30px rgba(255,106,0,.18);
+        transition: transform .12s ease;
+      }
+      .btn:hover{ transform: translateY(-1px); }
+      .ghost{
+        background: rgba(255,255,255,.06);
+        color: var(--txt);
+        border:1px solid rgba(255,255,255,.14);
+        box-shadow:none;
+      }
+
+      .stamp{
+        margin-left:auto;
+        display:inline-flex;
+        align-items:center;
+        gap:8px;
+        padding:8px 10px;
+        border-radius: 999px;
+        border:1px dashed rgba(255,255,255,.22);
+        color: rgba(255,255,255,.78);
+        font-size:12px;
+      }
+
+      footer{ padding:26px 0 40px; color: var(--muted); text-align:center; }
+
+      @media (max-width: 900px){
+        .row{ grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="container">
+        <div class="topbar">
+          <div class="logo">
+            <img src="images/logo-lbp-header.png" alt="Logo Lebonplan">
+            <div class="tag">mode <b>pirate</b></div>
+          </div>
+
+          <nav aria-label="Navigation principale">
+            <ul>
+              <li><a href="index.html">Accueil</a></li>
+              <li><a href="a-propos.html">A propos</a></li>
+              <li><a href="inscription.html" aria-current="page">Inscription</a></li>
+              <li><a href="connexion.html">Connexion</a></li>
+              <li><a href="avis.html">Avis</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <div class="head">
+          <div class="kicker">🧾 Création de compte • “Bienvenue à bord”</div>
+          <h1>Créez un compte</h1>
+          <h2>Formulaire d'inscription</h2>
+        </div>
+
+        <div class="content">
+          <!-- GET/POST : change method="get" en method="post" pour tester -->
+          <form action="#" method="get">
+            <fieldset>
+              <legend>Identité</legend>
+
+              <div class="field">
+                <label for="civilite">Civilité</label>
+                <select id="civilite" name="civilite" required>
+                  <option value="">-- Choisir --</option>
+                  <option value="monsieur">Monsieur</option>
+                  <option value="madame">Madame</option>
+                </select>
+              </div>
+
+              <div class="row">
+                <div class="field">
+                  <label for="prenom">Prénom</label>
+                  <input type="text" id="prenom" name="prenom" placeholder="Ex : Jamal" required>
+                </div>
+                <div class="field">
+                  <label for="nom">Nom</label>
+                  <input type="text" id="nom" name="nom" placeholder="Ex : LeCapitaine" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="email">Courriel</label>
+                <input type="email" id="email" name="email" placeholder="exemple@mail.com" required>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Sécurité</legend>
+
+              <div class="row">
+                <div class="field">
+                  <label for="mdp">Mot de passe</label>
+                  <input type="password" id="mdp" name="mdp" minlength="8" required>
+                  <p class="help">Minimum 8 caractères.</p>
+                </div>
+
+                <div class="field">
+                  <label for="mdp_confirm">Confirmation</label>
+                  <input type="password" id="mdp_confirm" name="mdp_confirm" minlength="8" required>
+                  <p class="help">Doit être identique.</p>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="actions">
+              <button class="btn" type="submit">Envoyer</button>
+              <button class="btn ghost" type="reset">Réinitialiser</button>
+              <span class="stamp">🏴‍☠️ Contrôle pirate</span>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container">
+      © 2024 — Lebonplan • Inscription • 🏴‍☠️
+    </footer>
+  </body>
+</html>
